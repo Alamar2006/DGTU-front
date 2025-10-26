@@ -30,6 +30,7 @@ export const useClient = (): ReturnProps => {
 };
 
 // Этот получает существующих клиентов
+
 // const { clients, loading } = useClients();
 
 // Этот создает новых клиентов  

@@ -29,9 +29,18 @@ export const SideBar: React.FC<Props> = ({
     const { saving, createClient } = useClient()
     const { theme } = useTheme()
 
-    useClickAway(ref, () => {
-        setIsOpen()
-    })
+    useClickAway(ref, (event) => {
+        if (isOpen) {
+            const drawerElements = document.querySelectorAll('.ant-drawer, .ant-drawer-content, .ant-drawer-body');
+            const isClickOnDrawer = Array.from(drawerElements).some(element =>
+                element.contains(event.target as Node)
+            );
+            
+            if (!isClickOnDrawer) {
+                setIsOpen();
+            }
+        }
+    });
 
     const handleCreateItem = () => {
         setIsModalOpen(true);
@@ -75,8 +84,8 @@ export const SideBar: React.FC<Props> = ({
 
     return (
         <>
+        <div ref={ref}>
             <Drawer 
-                ref={ref}
                 title={
                 <div className="flex items-center gap-3">
                     <span className="text-xl font-semibold bg-linear-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">Навигация</span>
@@ -135,6 +144,7 @@ export const SideBar: React.FC<Props> = ({
         <ClientsList />
     </div>
 </Drawer>
+</div>
 
             <Modal
                 title="Создать новый пункт"

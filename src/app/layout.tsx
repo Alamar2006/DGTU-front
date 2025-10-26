@@ -21,6 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${nunito.variable} antialiased`}>
+        {/* @ts-ignore */}
       <ThemeProvider attribute='class' enableSystem defaultTheme="system">
           <main className="min-h-screen">
             {children}
